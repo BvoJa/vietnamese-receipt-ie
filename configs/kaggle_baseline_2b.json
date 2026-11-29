@@ -1,0 +1,14 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "adapter": null,
+  "quantize": false,
+  "max_pixels": 589824,
+  "max_context": 8192,
+  "max_new_tokens": 512,
+  "seed": 42,
+  "dataset": "tuananh35/mc-ocr-2021",
+  "evaluation_split": "test",
+  "warmup_split": "validation"
+}
+

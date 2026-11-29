@@ -1,0 +1,10 @@
+VieSVTR model weights (weights/*) are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+You may share and adapt the weights for NON-COMMERCIAL purposes, with attribution.
+The training data mixes in-house data and public datasets, some of which are licensed
+for non-commercial research only; commercial use of these weights is not permitted.
+
+The source code (viesvtr/*, tools/*, eval/*, predict.py, app.py) is released under the same
+CC BY-NC 4.0 terms.

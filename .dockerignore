@@ -1,0 +1,13 @@
+.venv
+.git
+.agents
+.codex
+.aws
+data
+artifacts
+checkpoints
+__pycache__
+.pytest_cache
+.ruff_cache
+*.sqlite*
+.env

@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/ndcuong91/MC_OCR/blob/master/mc_ocr/data/mcocr_train_df_filtered.csv",
+  "sha256": "923cbddda58b629f2d6a4676b56e05e73616b616e13ed15f3523645cc6a632e5",
+  "records_parsed": 1090,
+  "notes": [
+    "Public third-party annotation mirror, not full official dataset",
+    "Polygon segments may have arbitrary vertex counts and multiple components",
+    "anno_labels uses SELLER, ADDRESS, TIMESTAMP, TOTAL_COST",
+    "Images unavailable in workspace; no real train/test split created"
+  ]
+}

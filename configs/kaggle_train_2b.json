@@ -1,0 +1,23 @@
+{
+  "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "quantize": false,
+  "max_pixels": 262144,
+  "max_context": 4096,
+  "max_new_tokens": 512,
+  "per_device_train_batch_size": 1,
+  "per_device_eval_batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "dataloader_num_workers": 1,
+  "ocr_batch_size": 8,
+  "assistant_only_logits": true,
+  "epochs": 3,
+  "learning_rate": 0.0002,
+  "seed": 42,
+  "dataset": "tuananh35/mc-ocr-2021",
+  "train_test_only": true,
+  "filter_overlength": false,
+  "eval_max_context": 16384,
+  "fit_ocr_context": true,
+  "memory_preflight": true
+}

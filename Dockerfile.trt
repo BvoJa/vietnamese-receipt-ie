@@ -1,0 +1,30 @@
+# TensorRT-LLM + FastAPI inference image for NVIDIA L4 (sm_89)
+FROM nvidia/cuda:12.4.1-devel-ubuntu22.04
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HF_HOME=/data/models/hf \
+    TRT_ENGINE_DIR=/data/quant_qwen3_vl_2b_int4_awq
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.12 python3.12-venv python3-pip openmpi-bin libopenmpi-dev git clang \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3.12 -m pip install --no-cache-dir --extra-index-url https://pypi.nvidia.com tensorrt_llm nvidia-modelopt \
+    && python3.12 -m pip install --no-cache-dir \
+    fastapi>=0.115.0 \
+    uvicorn[standard]>=0.32.0 \
+    pydantic>=2.9.0 \
+    pillow>=10.0.0 \
+    peft>=0.14.0 \
+    transformers>=4.51.0
+
+WORKDIR /app
+COPY pyproject.toml uv.lock README.md ./
+COPY src ./src
+COPY scripts/modal_trt_deploy.py ./scripts/modal_trt_deploy.py
+
+RUN python3.12 -m pip install --no-cache-dir --no-deps -e . \
+    && mkdir -p /data/models/hf /data/quant_qwen3_vl_2b_int4_awq
+
+EXPOSE 8000
+CMD ["python3.12", "-m", "uvicorn", "scripts.modal_trt_deploy:create_fastapi_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

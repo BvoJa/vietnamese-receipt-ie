@@ -1,0 +1,11 @@
+{
+  "repo": "https://huggingface.co/ngocthua830/viesvtr",
+  "revision": "61bcfb92a1010a01b8d7ed59961419667abe655f",
+  "sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "infer.py": "3fb5e02333ca4c67809b8dfa30ceb573b9efb9049109c1870a6f6909bd8beb8b",
+    "charset.py": "c45f2614030f4c0505c541c42db53b39f18419e43d5505877c185deb9697bb5f",
+    "model.py": "75ba1da0ee683e6b59faddef856112d3b747cc80d89733169d4a277327d1cc0c"
+  },
+  "changes": "None; official source copied byte-for-byte. Only ONNX backend is used."
+}
