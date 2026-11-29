@@ -28,11 +28,11 @@ checked against what was actually read.
 |---|---|
 | Orientation | `PP-LCNet_x1_0_doc_ori`, `PP-LCNet_x1_0_textline_ori` |
 | Detection / recognition | `PP-OCRv5_server_det`, `latin_PP-OCRv5_mobile_rec`, or VieSVTR v7 ONNX |
-| Extraction | `Qwen/Qwen3-VL-4B-Instruct` (pinned revision) + LoRA |
+| Extraction | `Qwen/Qwen3-VL-2B-Instruct` (pinned revision) + LoRA |
 | Serving | TensorRT-LLM INT4 AWQ engine on an NVIDIA L4 |
 
 The reported benchmark used the **2B** checkpoint with a one-epoch LoRA; the CLI default is the
-pinned 4B. VieSVTR is vendored with its license and provenance — upstream terms are non-commercial
+pinned 2B. VieSVTR is vendored with its license and provenance — upstream terms are non-commercial
 (see [`docs/viesvtr.md`](docs/viesvtr.md)).
 
 ## Data and split
