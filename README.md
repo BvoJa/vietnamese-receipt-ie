@@ -68,23 +68,3 @@ scripts/          dataset download, Kaggle kernels, Modal TensorRT deploy
 tests/            data, OCR, validation, evaluation, API
 Dockerfile        service image on port 8000      Dockerfile.trt   TensorRT-LLM image
 ```
-
-## Quick start
-
-```bash
-uv sync --frozen --extra ocr --extra vlm --extra serve --extra dev
-pytest -q
-
-receipt-ie prepare --csv labels.csv --images images/ --output artifacts/split
-receipt-ie ocr     --manifest artifacts/split/test.jsonl --output artifacts/ocr
-receipt-ie infer   photo.jpg --adapter artifacts/lora --output out.json
-receipt-ie evaluate --manifest artifacts/split/test.jsonl --output artifacts/eval --adapter artifacts/lora
-receipt-ie score   --truth artifacts/split/test.jsonl \
-  --predictions artifacts/eval/predictions.jsonl --output artifacts/score
-
-uvicorn receipt_ie.api:create_app --factory --host 127.0.0.1 --port 8000
-# GET /health · POST /extract · GET /receipts/{id} · PUT /receipts/{id}/corrections
-```
-
-`score` takes saved JSONL, so metric changes can be re-run without GPU time; `--quantize` opts into
-NF4 kernels (the FP16 baseline does not use them, and the NF4 attempt hit a native crash).
