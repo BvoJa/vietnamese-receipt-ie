@@ -22,19 +22,7 @@ VLM alone reads most of them but misplaces digits on exactly the fields that mat
 kept **with its coordinates** and handed to the model next to the image — totals and dates can then be
 checked against what was actually read.
 
-## Pipeline
-
-```mermaid
-flowchart LR
-  A[Photo] --> B[EXIF, crop, deskew, orientation]
-  B --> C[PP-OCRv5 det + rec: text, boxes, confidence]
-  C --> D[SHA256-keyed OCR cache]
-  D --> E[Qwen3-VL + LoRA: image + OCR lines with boxes]
-  E --> F[Pydantic schema, date/amount normalisation]
-  F --> G[OCR-grounded checks]
-  G --> H[JSON record + per-field boxes]
-  H --> I[FastAPI + SQLite: extract, history, corrections]
-```
+## Models
 
 | Role | Model |
 |---|---|
@@ -100,13 +88,3 @@ uvicorn receipt_ie.api:create_app --factory --host 127.0.0.1 --port 8000
 
 `score` takes saved JSONL, so metric changes can be re-run without GPU time; `--quantize` opts into
 NF4 kernels (the FP16 baseline does not use them, and the NF4 attempt hit a native crash).
-
-## Limitations
-
-* Four fields only; line items, tax breakdowns and payment method are out of scope.
-* Handwriting and crumpled receipts dominate the remaining errors; OCR confidence is a heuristic, not
-  a calibrated probability.
-* 70.95% comes from one 327-receipt split in this pipeline, not comparable to leaderboards with
-  different splits or scoring.
-* The measured latency numbers come from the Kaggle/Modal GPU runs in `docs/`; the Docker runtime was
-  packaged but not part of that evidence.
