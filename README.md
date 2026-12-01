@@ -1,11 +1,5 @@
 # Vietnamese Receipt Information Extraction
 
-## Demo
-
-Live demo: https://vietnamese-receipt-ie.vercel.app
-
-![Demo](assets/demo.png)
-
 Photograph a Vietnamese receipt, get structured JSON back:
 
 ```json
@@ -20,6 +14,12 @@ Photograph a Vietnamese receipt, get structured JSON back:
 Pipeline for the four MC-OCR fields: **PaddleOCR / VieSVTR** reads the page, **Qwen3-VL** (LoRA)
 extracts the fields, schema validation and OCR grounding run before anything is returned, and a
 TensorRT-LLM path serves it.
+
+## Demo
+
+Live demo: https://vietnamese-receipt-ie.vercel.app
+
+![Demo](assets/demo.png)
 
 ## Why OCR stays in the loop
 
