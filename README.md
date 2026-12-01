@@ -68,3 +68,9 @@ scripts/          dataset download, Kaggle kernels, Modal TensorRT deploy
 tests/            data, OCR, validation, evaluation, API
 Dockerfile        service image on port 8000      Dockerfile.trt   TensorRT-LLM image
 ```
+
+## Demo
+
+Live demo: https://vietnamese-receipt-ie.vercel.app
+
+![Demo](assets/demo.png)
